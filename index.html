@@ -1,0 +1,127 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>HINDUSTHAN DON</title>
+<style>
+@font-face{font-family:Tamil;src:url(./tamil.woff2);font-weight:700;unicode-range:U+0B80-0BFF}
+
+:root{--pad:clamp(12px,3vw,38px);--btn:clamp(44px,11vh,60px);--gold:#ffc654;--glass:#101d27cb}
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#152632;color:ivory;font:bold 14px Tamil,Arial;overflow:hidden;margin:0;overscroll-behavior:none}
+[hidden],:empty:is(#speech,#speed){display:none!important}
+#view,#menu,#hud{position:fixed;inset:0;width:100%;height:100%}
+#menu{background:linear-gradient(90deg,#07111dee,transparent 78%);padding:4vh 7vw;display:flex;flex-direction:column;align-items:start;justify-content:center}
+h1{font:1000 min(7vw,10vh)/.88 Impact,'Arial Black',sans-serif;letter-spacing:-.055em;transform:skew(-7deg) rotate(-4deg);text-shadow:0 .07em #201625;margin:.3em 0 .6em}
+strong{display:block;color:var(--gold);font-size:2.65em;letter-spacing:-.07em}
+small{color:var(--gold);letter-spacing:2px}
+button{font:800 14px Arial;color:white;background:var(--glass);border:1px solid #fff7;border-radius:10px;padding:11px 18px;cursor:pointer}
+#start{background:var(--gold);color:#131c22;font-size:18px;min-width:166px;border:0;box-shadow:0 4px #a84a16}
+#quality{margin-top:14px;font-size:12px}
+#desc{max-width:320px;text-shadow:0 1px 4px black;font-size:13px;line-height:1.5;margin:1em 0}
+#hud{pointer-events:none;text-shadow:0 1px 2px #0008;font-size:12px}
+#hud>*{position:absolute}
+#hud button{pointer-events:auto;padding:0;box-shadow:0 2px 6px #06121d35,inset 0 0 16px #ffffff16}
+#hud button:is(:active,.pressed,.active){background:#007c81d9;border-color:#caffff;box-shadow:0 0 14px #6fe8ec88}
+#hud #stick{left:7%;bottom:9%;display:grid;place-items:center;width:clamp(104px,27vh,142px);aspect-ratio:1;border:2px solid #effaff99;border-radius:50%;background:radial-gradient(#ffffff06,#0a182880);outline:4px solid #14263444}
+#stick i{width:42%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#ffffffea,#a8c3ddba);border:1px solid white;box-shadow:0 4px 12px #0004}
+#hud.driving #stick{border-radius:50px;width:clamp(140px,21vw,194px);aspect-ratio:2.25;bottom:12%}
+.driving #stick i{width:33%}
+.driving #stick:before,.driving #stick:after{position:absolute;font-size:22px;color:#fff9;content:'‹';left:10%}
+.driving #stick:after{content:'›';left:auto;right:10%}
+#hud .round,#hud #fire,#hud #gas,#hud #brake,#hud #reverse,#hud #beep{border-radius:50%;width:var(--btn);height:var(--btn);font-size:11px;background:#1023349e;border:1.5px solid #fffb}
+#hud #fire,#hud #gas{right:8%;bottom:12%;width:calc(1.8 * var(--btn));height:calc(1.8 * var(--btn));font-size:14px;background:radial-gradient(#1934458c,#0b304dc9);outline:3px solid #c4f8ff66}
+#hud #fire b{display:block;font-size:24px;line-height:26px;color:#d6f9ff}
+#hud #gas{background:#126e57c9;outline-color:#8bffce66}
+#hud #brake{right:calc(8% + 2 * var(--btn));bottom:10%;width:calc(1.45 * var(--btn));height:calc(1.45 * var(--btn));background:#902f27be}
+#hud #reverse,#zoom{right:calc(8% + .4 * var(--btn));bottom:calc(12% + 2.08 * var(--btn))}
+#hud #beep{right:calc(8% + 2.26 * var(--btn));bottom:calc(10% + 1.75 * var(--btn))}
+#hud #ride{bottom:calc(12% + 1.36 * var(--btn));right:calc(8% + 2.03 * var(--btn));padding:0 12px;height:42px;color:#b4ffe6;border-color:#77ffd2;font-size:12px}
+#hud.driving #ride{bottom:auto;top:12px;right:calc(var(--pad) + 52px)}
+#reload{right:calc(8% + 2.07 * var(--btn));bottom:10%}
+#jump{right:1%;bottom:3%}
+#sprint{bottom:calc(10% + clamp(104px,27vh,142px));left:calc(7% + 66px)}
+#hud #sprint{width:56px;border-radius:22px}
+#pause,#mute{right:var(--pad);top:12px;width:42px;height:42px}
+#hud #mute{top:61px;font-size:11px}
+#hud #job,#hud #weapon{right:calc(var(--pad) + 52px);top:61px;height:42px;min-width:94px;font-size:12px;padding:0 11px;border-bottom:3px solid var(--gold)}
+#hud #job{border-color:#94efd2}
+#map{left:var(--pad);top:12px;width:clamp(78px,21vh,130px);height:auto;border:2px solid #fff9;border-radius:50%;box-shadow:0 3px 12px #08142944}
+#stats,#record,#ammo,#area,#speed,#nav,#speech,#danger,#compass,#msg{background:var(--glass);padding:6px 10px;border-radius:7px;white-space:nowrap}
+#stats,#record{left:calc(var(--pad) + clamp(78px,21vh,130px) + 8px);top:14px;color:var(--gold)}
+#record{top:46px;color:#fff;font-size:10px}
+#ammo{right:calc(var(--pad) + 52px);top:12px;font-size:15px;height:42px;line-height:30px;text-align:center;min-width:94px}
+#compass,#nav,#area,#speed,#danger,#msg,#aim,#tip,#speech,#spark{left:50%;transform:translateX(-50%)}
+#compass,#nav{top:12px;letter-spacing:1px}
+#nav b{display:inline-block;margin-right:7px;color:var(--gold);font-size:17px}
+#area{top:46px;color:var(--gold)}
+#speed{bottom:5%;font-size:15px}
+#danger{top:82px;color:#fff;background:#a63024e8}
+#msg{top:33%;font-size:15px;color:#ffdc7b}
+#tip{bottom:3%;max-width:46%;text-align:center;text-shadow:0 1px 3px #000}
+#speech{bottom:14%;font-size:clamp(12px,1.7vw,17px);white-space:normal;text-align:center;width:max-content;max-width:43%}
+#aim{top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border:1.5px solid;border-radius:50%;box-shadow:0 0 3px #111,inset 0 0 3px #111;display:grid;place-items:center}
+#aim:after{content:'';border-radius:50%;background:currentColor;width:4px;height:4px}
+#spark{top:49%;width:3vmin;height:3vmin;opacity:0;border-radius:100%;background:#fff6bd;box-shadow:0 0 16px 8px #ff9737}
+#hud:not(.driving) :is(#brake,#beep,#gas,#reverse),.driving:not(.blocked) #tip,.driving :is(#fire,#reload,#aim,#zoom,#jump,#weapon,#ammo,#sprint,#compass){display:none}
+@media(max-height:420px){
+ #desc{margin:8px 0;font-size:12px}h1{font-size:8.8vh}
+ #hud #jump{right:1%;bottom:1%}
+ #hud #zoom,#hud #reverse{right:8%;bottom:calc(12% + 1.98 * var(--btn))}
+ #msg{top:36%}
+}
+@media(max-width:720px){
+ #record{display:none}
+ #hud #jump{right:1%;bottom:1%}
+ #hud #gas,#hud #fire{right:10%}
+ #hud #brake,#reload,#hud #ride:not(.driving #ride){right:calc(10% + 2.05 * var(--btn))}
+ #speech{bottom:24%;max-width:34%}
+}
+@media(orientation:portrait){
+ #menu{justify-content:end;padding:0 6vw 7vh;background:linear-gradient(0deg,#07111dee,transparent 85%)}
+ h1{font-size:11vw}
+ #hud{--btn:46px}
+ #map{width:84px}
+ #stats{left:calc(var(--pad) + 90px)}
+ #compass,#nav{top:108px}
+ #area{top:144px}
+ #danger{top:178px}
+ #hud #stick{width:104px;left:4%;bottom:11%}
+ #hud.driving #stick{width:128px}
+ #hud #sprint{left:12%;bottom:calc(11% + 118px)}
+ #hud #jump{bottom:2%;right:5%}
+ #hud #ride{bottom:calc(12% + 165px)}
+ #speech{bottom:39%;max-width:83%}
+ #tip{max-width:78%}
+ #msg{top:30%}
+}
+@media(max-height:355px) and (orientation:landscape){
+ #hud #zoom,#hud #reverse{right:3%;bottom:42%}
+ #hud #beep{bottom:42%}
+ #hud #sprint{left:calc(7% + 108px);bottom:32%}
+ #hud #fire,#hud #gas{bottom:8%}
+ #hud #jump{bottom:2%}
+ #desc{max-width:290px}
+}
+@media(orientation:portrait) and (max-width:355px){
+ #hud.driving #stick{width:112px;left:3%}
+ #hud #gas{right:4%}
+ #hud #brake{right:calc(4% + 2 * var(--btn))}
+ #hud #beep{right:calc(4% + 2.2 * var(--btn))}
+ #hud #reverse{right:9%}
+ #stats{font-size:10px;padding:5px}
+}
+#welcome{border:1px solid #ffffff40;border-radius:18px;background:#101d27;color:ivory;padding:22px;width:min(360px,92vw);touch-action:pan-y}
+#welcome::backdrop{background:#07111dba}
+#welcome label{display:block;font-size:24px;margin:14px 0 8px}
+#welcome input{width:100%;padding:12px;font:16px Tamil,Arial;border-radius:8px;border:none;user-select:text;touch-action:auto}
+#welcome p{font:14px/1.45 Arial;color:#cfdee5}
+#welcome button{width:100%;background:var(--gold);color:#131c22}
+</style>
+<script type=importmap>{"imports":{"three":"./three.js"}}</script>
+<canvas id=view></canvas><section id=menu><small id=label>கடலூர்  /  V5.1  •  FREE PLAY</small><h1>HINDUSTHAN<strong>DON</strong></h1><button id=start disabled>LOADING…</button><button id=quality>Graphics · Medium</button><p id=desc>Drag to look and tap to shoot. Walk up to a bike or auto to start a delivery.</p></section>
+<section id=hud hidden><div id=area></div><div id=speech lang=ta></div><button id=job hidden></button><div id=nav hidden><b>↑</b><span></span></div><button id=ride>DRIVE</button><button id=gas>GAS</button><button id=reverse>REV</button><button id=brake>BRAKE</button><button id=beep>HORN</button><div id=speed></div><div id=danger hidden>DRIVERS ANGRY</div><button id=weapon aria-label="Switch weapon">PISTOL</button><button id=mute>SFX</button><div id=spark></div><canvas id=map width=180 height=180></canvas><div id=compass></div><div id=ammo></div><button class=round id=sprint aria-label="Sprint">RUN</button><button class=round id=zoom aria-label="Aim">AIM</button><button class=round id=reload aria-label="Reload">RLD</button><button class=round id=jump aria-label="Jump">JUMP</button><div id=record></div><div id=stats></div><button id=pause>II</button><div id=aim></div><div id=msg></div><div id=tip>Drag to look · Tap a target to fire</div><button id=stick><i></i></button><button id=fire><b>●</b>FIRE</button></section>
+<dialog id="welcome" aria-labelledby="question"><form>
+<small>HINDUSTHAN DON</small>
+<label id="question" for="nickname">What’s your player name?</label>
+<input id="nickname" maxlength="32" required autofocus autocomplete="nickname" placeholder="Nickname" aria-describedby="notice">
+<p id="notice">Everyone in Chatterbox General will see your nickname for up to 48 hours. We’ll also save it in this browser and in the game’s player database.</p>
+<button>Share nickname &amp; continue ▶</button></form></dialog>
+<script type=module src="./player.js"></script>
+<script type=module src="./game.js"></script></html>
